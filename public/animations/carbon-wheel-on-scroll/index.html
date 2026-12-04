@@ -1,0 +1,91 @@
+<!doctype html>
+<!--
+  "Carbon wheel" from Animorio · https://animorio.com
+  License: free on your own sites and your clients’ sites, paid work included.
+  Not for resale, redistribution, templates or code collections · https://animorio.com/en/license/
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RAGGIO C50</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/hanken-grotesk@5.3.0/index.css">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.178.0/build/three.module.min.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.178.0/examples/jsm/"
+    } }
+  </script>
+</head>
+<body>
+  <!-- a made-up maker of handmade carbon wheels, RAGGIO. The stage sticks while you scroll: one carbon bicycle wheel,
+       drawn in 3D, passes through five poses while the camera moves in to the hub and the rim, the studio reflections
+       slide over the clear coat, and the background turns from black to silver -->
+  <main>
+    <section class="vista" data-vista>
+      <div class="palco" data-palco>
+        <canvas class="tela" data-tela role="img" aria-label="A carbon bicycle wheel turning in 3D as you scroll"></canvas>
+
+        <!-- if WebGL is missing: the same wheel, drawn flat -->
+        <svg class="ripiego" data-ripiego viewBox="-110 -110 220 220" aria-hidden="true">
+          <circle r="100" class="ripiego-cerchio"/>
+          <circle r="86" class="ripiego-interno"/>
+          <g class="ripiego-raggi" data-ripiego-raggi></g>
+          <circle r="9" class="ripiego-mozzo"/>
+        </svg>
+
+        <svg class="mirino" data-mirino viewBox="0 0 56 56" aria-hidden="true">
+          <path d="M28 0v18M28 38v18M0 28h18M38 28h18"/>
+        </svg>
+
+        <nav class="indice" data-indice aria-hidden="true">
+          <span class="indice-linea"><span class="indice-pieno" data-pieno></span></span>
+          <ol>
+            <li>Philosophy</li>
+            <li>Craft</li>
+            <li>Hub</li>
+            <li>Rim</li>
+            <li>Ride</li>
+          </ol>
+        </nav>
+
+        <div class="racconto">
+          <div class="capitolo" data-capitolo>
+            <p class="occhiello">Philosophy</p>
+            <h1 class="titolo">Lighter is a decision.</h1>
+            <p class="riga">Every gram we leave out is one you never carry uphill.</p>
+          </div>
+          <div class="capitolo" data-capitolo>
+            <p class="occhiello">Craft</p>
+            <h2 class="titolo">Laid up one ply at a time.</h2>
+            <p class="riga">Each rim is wrapped by hand, then cured in a single piece.</p>
+          </div>
+          <div class="capitolo" data-capitolo>
+            <p class="occhiello">Hub</p>
+            <h2 class="titolo">Quiet until you push.</h2>
+            <p class="riga">Ceramic bearings in a black anodised shell, twenty-four spokes in tension.</p>
+          </div>
+          <div class="capitolo" data-capitolo>
+            <p class="occhiello">Rim</p>
+            <h2 class="titolo">Fifty millimetres of air.</h2>
+            <p class="riga">A deep carbon section that cuts the wind and keeps its shape.</p>
+          </div>
+          <div class="capitolo" data-capitolo>
+            <p class="occhiello">Ride</p>
+            <h2 class="titolo"><span data-marchio>RAGGIO</span> C50</h2>
+            <p class="riga">Handmade carbon wheels. Built to be forgotten under you.</p>
+          </div>
+        </div>
+
+        <p class="nota" data-nota>Scroll</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js"></script>
+  <script type="module" src="script.js"></script>
+</body>
+</html>

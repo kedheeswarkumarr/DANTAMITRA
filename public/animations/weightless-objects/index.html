@@ -1,0 +1,50 @@
+<!doctype html>
+<!--
+  "The weightless objects" from Animorio · https://animorio.com
+  License: free on your own sites and your clients’ sites, paid work included.
+  Not for resale, redistribution, templates or code collections · https://animorio.com/en/license/
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The weightless objects</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/schibsted-grotesk@5.3.0/index.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- the "not found" page of a made-up shop: a giant title runs across it like a ticker, and in front of it and
+       behind it little cubes float with no weight, turning, drifting, bouncing off the edges; the pointer pushes them -->
+  <div class="pagina">
+    <header class="testa">
+      <span class="testa__marchio">Paper Moon</span>
+      <nav class="testa__voci" aria-label="Main">
+        <a href="#">Shop</a>
+        <a href="#">Journal</a>
+        <a href="#">Contact</a>
+      </nav>
+    </header>
+    <main class="cielo" data-cielo>
+      <h1 class="sr">Page not found</h1>
+      <div class="nastro" data-nastro aria-hidden="true">
+        <ul class="nastro__fila" data-fila>
+          <li class="nastro__voce" data-voce>Nothing here yet<svg class="nastro__segno" viewBox="0 0 40 40"><path d="M20 2 25 15 38 20 25 25 20 38 15 25 2 20 15 15Z"/></svg></li>
+        </ul>
+      </div>
+      <div class="oggetto" data-oggetto data-taglia="large" data-materiale="glass" data-livello="davanti"></div>
+      <div class="oggetto" data-oggetto data-taglia="medium" data-materiale="dice" data-livello="dietro"></div>
+      <div class="oggetto" data-oggetto data-taglia="small" data-materiale="candy" data-livello="davanti"></div>
+      <div class="oggetto" data-oggetto data-taglia="medium" data-materiale="sugar" data-livello="davanti"></div>
+      <div class="oggetto" data-oggetto data-taglia="small" data-materiale="rubber" data-livello="dietro"></div>
+      <div class="oggetto" data-oggetto data-taglia="large" data-materiale="chrome" data-livello="dietro"></div>
+      <div class="oggetto" data-oggetto data-taglia="small" data-materiale="glass" data-livello="davanti"></div>
+    </main>
+    <footer class="piede">
+      <a href="#">Back to the shop</a>
+      <span>Error 404</span>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

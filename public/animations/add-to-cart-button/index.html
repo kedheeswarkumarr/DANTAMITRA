@@ -1,0 +1,43 @@
+<!doctype html>
+<!--
+  "The add to cart button" from Animorio · https://animorio.com
+  License: free on your own sites and your clients’ sites, paid work included.
+  Not for resale, redistribution, templates or code collections · https://animorio.com/en/license/
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The add to cart button</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/outfit@5.3.0/index.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="stage">
+    <!-- the button: pressed, the bag hops and the pill closes up into a counter (minus, number, plus) with a +1
+         rising out of it. At one the minus is a bin, and the bin turns the counter back into the button -->
+    <div class="cart" data-cart>
+      <div class="cart__pill" data-pill>
+        <button class="cart__add" type="button" data-add data-autoclic>
+          <svg class="cart__bag" viewBox="0 0 24 24" aria-hidden="true" data-bag><path d="M5.5 8.5h13l-1 11.5h-11zM9 8.5V7a3 3 0 0 1 6 0v1.5"/></svg>
+          <span data-add-label>Add to cart</span>
+        </button>
+        <div class="cart__stepper" role="group" aria-label="Quantity" data-stepper>
+          <button class="cart__minus" type="button" data-minus>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="cart__dash" data-dash d="M6.5 12h11"/><path class="cart__bin" data-bin d="M6 8h12M10 8V6.5h4V8M7.5 8l.8 10.5h7.4L16.5 8M10.5 11.5v4M13.5 11.5v4"/></svg>
+          </button>
+          <span class="cart__count" data-count></span>
+          <button class="cart__plus" type="button" aria-label="Add one more" data-plus>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg>
+          </button>
+        </div>
+      </div>
+      <span class="cart__pop" aria-hidden="true" data-pop>+1</span>
+      <p class="sr" role="status" aria-live="polite" data-said></p>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

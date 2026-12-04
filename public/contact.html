@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f2e9"><meta name="description" content="DantaMitra bamboo toothbrushes and thoughtful everyday care.">
+<title>Contact | DantaMitra</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/styles.css"></head><body><div class="announcement">A little better for your daily routine <span>✳</span> Thoughtful bamboo care</div>
+<header class="site-header">
+<a class="brand" href="/" aria-label="DantaMitra home"><img src="/images/dantamitra-logo.png" alt="DantaMitra — Natural Care. Healthy Smiles."></a>
+<nav class="main-nav" id="mainNav">
+<a href="/">Home</a><a href="/shop.html">Shop</a><a href="/why-bamboo.html">Why Bamboo?</a><a href="/why-bamboo.html">Why Bamboo?</a><a href="/about.html">About us</a><a href="/aim.html">Our aim</a><a href="/contact.html">Contact</a>
+</nav>
+<div class="header-actions"><a class="icon-button" href="/shop.html">Shop now ↗</a><button class="menu-button" id="menuButton" aria-label="Open menu">☰</button></div>
+</header><main class="inner-page"><section class="page-hero"><p class="eyebrow">WE'RE HERE TO HELP</p><h1>Contact <em>us.</em></h1><p>Questions about a product, an order or DantaMitra? Send us a message.</p></section>
+<section class="contact-layout"><div class="contact-copy"><p class="eyebrow">SAY HELLO</p><h2>Let's talk about<br>your daily care.</h2><p>Use the form to share your question. Add your real business email and phone number before publishing this website.</p><div class="contact-detail"><b>Email</b><span>Replace with your business email</span></div><div class="contact-detail"><b>Phone / WhatsApp</b><span>Replace with your business number</span></div><div class="contact-detail"><b>Location</b><span>Tirupati, Andhra Pradesh, India</span></div></div>
+<form class="contact-form" id="contactForm"><label>Your name<input name="name" required placeholder="Your full name"></label><label>Email address<input name="email" type="email" required placeholder="you@example.com"></label><label>Subject<input name="subject" required placeholder="How can we help?"></label><label>Your message<textarea name="message" rows="5" required placeholder="Write your message here..."></textarea></label><button class="button button-dark" type="submit">Prepare message <span>↗</span></button><p id="contactNotice" class="form-note">This form opens your email app; configure your business email in contact.html first.</p></form></section></main>
+<script>
+document.getElementById('contactForm').addEventListener('submit',function(e){e.preventDefault();const d=new FormData(this);const to='YOUR-EMAIL@example.com';if(to==='YOUR-EMAIL@example.com'){document.getElementById('contactNotice').textContent='Please replace YOUR-EMAIL@example.com in contact.html with your real business email first.';return;}const subject=encodeURIComponent(d.get('subject'));const body=encodeURIComponent('Name: '+d.get('name')+'\\nEmail: '+d.get('email')+'\\n\\n'+d.get('message'));location.href='mailto:'+to+'?subject='+subject+'&body='+body;});
+</script><footer class="site-footer">
+<a class="brand brand-footer" href="/" aria-label="DantaMitra home"><img src="/images/dantamitra-logo.png" alt="DantaMitra — Natural Care. Healthy Smiles."></a>
+<p>Small habits. Thoughtful choices.</p>
+<div class="footer-links"><a href="/">Home</a><a href="/shop.html">Shop</a><a href="/why-bamboo.html">Why Bamboo?</a><a href="/why-bamboo.html">Why Bamboo?</a><a href="/about.html">About us</a><a href="/aim.html">Our aim</a><a href="/contact.html">Contact</a><a href="/admin">Admin</a></div>
+<small>© 2026 DantaMitra. Everyday natural care.</small></footer><script>document.getElementById("menuButton").addEventListener("click",()=>document.getElementById("mainNav").classList.toggle("show"));</script></body></html>

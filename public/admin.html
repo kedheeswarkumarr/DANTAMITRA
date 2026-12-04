@@ -1,0 +1,308 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DantaMitra Admin Dashboard</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f5f1;color:#263b2d}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.login{min-height:100vh;display:grid;place-items:center;padding:20px}
+.login-card{background:white;padding:35px;border-radius:15px;width:min(390px,100%);box-shadow:0 8px 35px #0001}
+.login-card h1{color:#31563b}
+.login-card input{width:100%;padding:13px;margin:12px 0;border:1px solid #ccc;border-radius:7px}
+.primary{background:#31563b;color:white;border:0;padding:11px 17px;border-radius:7px}
+.layout{display:none;min-height:100vh}
+.sidebar{width:260px;background:#203b2a;color:white;padding:20px;position:fixed;inset:0 auto 0 0;overflow-y:auto}
+.brand{font-size:22px;font-weight:bold;margin:5px 0 25px}
+.sidebar button{display:block;width:100%;text-align:left;background:none;color:#e8eee8;border:0;padding:11px 10px;border-radius:6px;margin:3px 0;font-size:13px}
+.sidebar button:hover,.sidebar button.active{background:#45684d;color:white}
+.main{margin-left:260px;padding:25px;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:25px}
+.top h1{font-size:25px;margin:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:15px;margin:20px 0}
+.card,.panel{background:white;border-radius:12px;padding:20px;box-shadow:0 3px 15px #00000008}
+.card small{color:#718073}
+.card strong{display:block;font-size:27px;margin-top:10px}
+.panel{margin-top:18px;overflow-x:auto}
+.panel h3{margin-top:0}
+table{width:100%;border-collapse:collapse;min-width:550px}
+th,td{text-align:left;padding:12px;border-bottom:1px solid #e8ebe6;font-size:13px}
+th{background:#f5f7f3}
+.action{border:0;background:#e8eee7;color:#31563b;padding:7px 10px;border-radius:5px;margin:2px}
+.danger{background:#fae8e5;color:#a33}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}
+.toolbar input{padding:10px;border:1px solid #ccd3ca;border-radius:7px;min-width:200px}
+.toolbar button{border:0;background:#31563b;color:white;padding:10px 14px;border-radius:7px}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.form-grid input,.form-grid textarea,.form-grid select{width:100%;padding:11px;border:1px solid #ccd3ca;border-radius:7px}
+.form-grid textarea{min-height:85px}
+.muted{color:#788477;font-size:13px}
+.status{padding:5px 8px;border-radius:20px;background:#e8eee7;font-size:12px}
+@media(max-width:760px){
+ .sidebar{position:relative;width:100%;max-height:260px}
+ .main{margin-left:0;padding:15px}
+ .top{align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<div class="login" id="login">
+ <div class="login-card">
+  <h1>DantaMitra</h1>
+  <p>Administrator Login</p>
+  <input id="adminKey" type="password" placeholder="Enter admin key">
+  <button class="primary" style="width:100%" onclick="loginAdmin()">Login</button>
+  <p id="loginError" style="color:#b33"></p>
+  <p class="muted">Demo access key: dantamitra-demo</p>
+ </div>
+</div>
+
+<div class="layout" id="layout">
+ <aside class="sidebar">
+  <div class="brand">DantaMitra Admin</div>
+  <div id="navigation"></div>
+ </aside>
+ <main class="main">
+  <div class="top">
+   <div>
+    <h1 id="pageTitle">Dashboard Overview</h1>
+    <p class="muted">Manage your DantaMitra store</p>
+   </div>
+   <button class="action danger" onclick="logout()">Logout</button>
+  </div>
+  <div id="content"></div>
+ </main>
+</div>
+
+<script>
+const sections = [
+"Dashboard Overview",
+"Sales Analytics",
+"Product Management",
+"Add / Edit / Delete Products",
+"Product Image Management",
+"Category Management",
+"Inventory & Stock Management",
+"Order Management",
+"Order Tracking",
+"Customer Management",
+"Payment Management",
+"Refund Management",
+"Coupon & Discount Management",
+"Homepage Banner Management",
+"Website Content Management",
+"Customer Reviews Management",
+"Customer Support",
+"Sales Reports",
+"Admin Profile & Security",
+"Logout"
+];
+
+const storageKey = "dantamitra_admin_demo_data";
+
+const initialData = {
+ products:[
+  {name:"Bamboo Toothbrush",category:"Toothbrushes",price:99,stock:100,image:"/images/four-bamboo-toothbrushes.jpg"},
+  {name:"Soft Bamboo Brush",category:"Toothbrushes",price:99,stock:50,image:""}
+ ],
+ categories:[{name:"Toothbrushes"}],
+ orders:[{name:"Demo Customer",product:"Bamboo Toothbrush",total:99,status:"Placed"}],
+ customers:[{name:"Demo Customer",email:"customer@example.com",phone:"Not provided"}],
+ payments:[{order:"DEMO-001",amount:99,status:"Demo payment"}],
+ refunds:[],
+ coupons:[{code:"WELCOME10",discount:"10%"}],
+ banners:[{name:"Home Banner",image:"",status:"Active"}],
+ content:[{name:"About Us",value:"Natural care. Healthy smiles."}],
+ reviews:[{customer:"Demo Customer",message:"Good product",status:"Pending"}],
+ support:[{customer:"Demo Customer",message:"Demo support request",status:"Open"}],
+ tracking:[{order:"DEMO-001",status:"Placed"}]
+};
+
+function loadData(){
+ try{
+  return JSON.parse(localStorage.getItem(storageKey)) || structuredClone(initialData);
+ }catch(e){return structuredClone(initialData)}
+}
+let data=loadData();
+let current="Dashboard Overview";
+
+function saveData(){
+ localStorage.setItem(storageKey,JSON.stringify(data));
+}
+function loginAdmin(){
+ if(document.getElementById("adminKey").value==="dantamitra-demo"){
+  document.getElementById("login").style.display="none";
+  document.getElementById("layout").style.display="block";
+  buildNavigation();
+  showSection("Dashboard Overview");
+ }else{
+  document.getElementById("loginError").textContent="Incorrect admin key.";
+ }
+}
+function logout(){
+ document.getElementById("layout").style.display="none";
+ document.getElementById("login").style.display="grid";
+ document.getElementById("adminKey").value="";
+}
+function buildNavigation(){
+ document.getElementById("navigation").innerHTML=sections.map((s,i)=>
+ `<button onclick="showSection('${s}')" id="nav${i}">${s}</button>`
+ ).join("");
+}
+function showSection(name){
+ if(name==="Logout"){logout();return}
+ current=name;
+ document.getElementById("pageTitle").textContent=name;
+ sections.forEach((s,i)=>{
+  const el=document.getElementById("nav"+i);
+  if(el)el.classList.toggle("active",s===name);
+ });
+ if(name==="Dashboard Overview")dashboard();
+ else if(name==="Sales Analytics")analytics();
+ else if(name==="Sales Reports")reports();
+ else if(name==="Admin Profile & Security")profile();
+ else if(name==="Product Management"||name==="Add / Edit / Delete Products")tableSection("products",["name","category","price","stock","image"]);
+ else if(name==="Product Image Management")tableSection("products",["name","image"]);
+ else if(name==="Category Management")tableSection("categories",["name"]);
+ else if(name==="Inventory & Stock Management")tableSection("products",["name","stock"]);
+ else if(name==="Order Management")tableSection("orders",["name","product","total","status"]);
+ else if(name==="Order Tracking")tableSection("tracking",["order","status"]);
+ else if(name==="Customer Management")tableSection("customers",["name","email","phone"]);
+ else if(name==="Payment Management")tableSection("payments",["order","amount","status"]);
+ else if(name==="Refund Management")tableSection("refunds",["order","amount","status"]);
+ else if(name==="Coupon & Discount Management")tableSection("coupons",["code","discount"]);
+ else if(name==="Homepage Banner Management")tableSection("banners",["name","image","status"]);
+ else if(name==="Website Content Management")tableSection("content",["name","value"]);
+ else if(name==="Customer Reviews Management")tableSection("reviews",["customer","message","status"]);
+ else if(name==="Customer Support")tableSection("support",["customer","message","status"]);
+}
+
+function dashboard(){
+ const totalSales=data.orders.reduce((sum,o)=>sum+(Number(o.total)||0),0);
+ document.getElementById("content").innerHTML=`
+ <div class="cards">
+  <div class="card"><small>Total Products</small><strong>${data.products.length}</strong></div>
+  <div class="card"><small>Total Orders</small><strong>${data.orders.length}</strong></div>
+  <div class="card"><small>Customers</small><strong>${data.customers.length}</strong></div>
+  <div class="card"><small>Demo Order Value</small><strong>₹${totalSales}</strong></div>
+ </div>
+ <div class="panel"><h3>Store Overview</h3>
+ <p>Welcome to your DantaMitra administration panel.</p>
+ <p class="muted">Manage products, stock, orders, customers, website content and more.</p>
+ </div>`;
+}
+function analytics(){
+ const total=data.orders.reduce((s,o)=>s+(Number(o.total)||0),0);
+ document.getElementById("content").innerHTML=`
+ <div class="cards">
+  <div class="card"><small>Recorded Order Value</small><strong>₹${total}</strong></div>
+  <div class="card"><small>Orders</small><strong>${data.orders.length}</strong></div>
+  <div class="card"><small>Average Order Value</small><strong>₹${data.orders.length?Math.round(total/data.orders.length):0}</strong></div>
+ </div>
+ <div class="panel"><h3>Sales Analytics</h3>
+ <p>These figures use the order records currently saved in this demo dashboard.</p>
+ <p class="muted">Connect your real order database to show live sales analytics.</p></div>`;
+}
+function reports(){
+ document.getElementById("content").innerHTML=`
+ <div class="panel"><h3>Sales Report</h3>
+ <p>Total orders: ${data.orders.length}</p>
+ <p>Total recorded order value: ₹${data.orders.reduce((s,o)=>s+(Number(o.total)||0),0)}</p>
+ <button class="primary" onclick="downloadReport()">Download CSV Report</button></div>`;
+}
+function downloadReport(){
+ const rows=[["Customer","Product","Total","Status"],...data.orders.map(o=>[o.name,o.product,o.total,o.status])];
+ const csv=rows.map(r=>r.map(v=>'"'+String(v??"").replaceAll('"','""')+'"').join(",")).join("\n");
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
+ a.download="dantamitra-sales-report.csv";a.click();
+ URL.revokeObjectURL(a.href);
+}
+function profile(){
+ document.getElementById("content").innerHTML=`
+ <div class="panel"><h3>Admin Profile & Security</h3>
+ <p>Account: Store Administrator</p>
+ <p>Demo login key: dantamitra-demo</p>
+ <p class="muted">This demo key is not secure for a public website. Use server-side authentication before launch.</p>
+ <button class="primary" onclick="logout()">Logout</button></div>`;
+}
+
+const labels={
+ products:{name:"Product name",category:"Category",price:"Price (₹)",stock:"Stock",image:"Image path or URL"},
+ categories:{name:"Category name"},
+ orders:{name:"Customer",product:"Product",total:"Total (₹)",status:"Order status"},
+ tracking:{order:"Order ID",status:"Tracking status"},
+ customers:{name:"Customer name",email:"Email",phone:"Phone"},
+ payments:{order:"Order ID",amount:"Amount (₹)",status:"Payment status"},
+ refunds:{order:"Order ID",amount:"Refund amount (₹)",status:"Refund status"},
+ coupons:{code:"Coupon code",discount:"Discount"},
+ banners:{name:"Banner name",image:"Image path or URL",status:"Status"},
+ content:{name:"Page or section",value:"Content"},
+ reviews:{customer:"Customer",message:"Review",status:"Status"},
+ support:{customer:"Customer",message:"Message",status:"Status"}
+};
+
+function tableSection(key,fields){
+ const rows=data[key]||[];
+ let html=`<div class="toolbar">
+ <input id="searchBox" placeholder="Search records..." oninput="filterRows()">
+ <button onclick="addRecord('${key}')">+ Add New</button>
+ </div><div class="panel"><table><thead><tr>`;
+ fields.forEach(f=>html+=`<th>${labels[key][f]}</th>`);
+ html+="<th>Actions</th></tr></thead><tbody id='tableRows'>";
+ rows.forEach((row,i)=>{
+  html+=rowHTML(key,fields,row,i);
+ });
+ html+="</tbody></table>";
+ if(!rows.length)html+="<p class='muted'>No records yet. Select Add New to create one.</p>";
+ html+="</div>";
+ document.getElementById("content").innerHTML=html;
+}
+function rowHTML(key,fields,row,i){
+ let html="<tr>";
+ fields.forEach(f=>html+=`<td>${escapeHTML(row[f]??"")}</td>`);
+ html+=`<td><button class="action" onclick="editRecord('${key}',${i})">Edit</button>
+ <button class="action danger" onclick="deleteRecord('${key}',${i})">Delete</button></td></tr>`;
+ return html;
+}
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function addRecord(key){
+ const fields=Object.keys(labels[key]);
+ const record={};
+ for(const f of fields){
+  const value=prompt(labels[key][f]+":");
+  if(value===null)return;
+  record[f]=value;
+ }
+ data[key].push(record);saveData();showSection(current);
+}
+function editRecord(key,index){
+ const record=data[key][index];
+ for(const f of Object.keys(labels[key])){
+  const value=prompt(labels[key][f]+":",record[f]??"");
+  if(value===null)return;
+  record[f]=value;
+ }
+ saveData();showSection(current);
+}
+function deleteRecord(key,index){
+ if(confirm("Delete this record?")){
+  data[key].splice(index,1);saveData();showSection(current);
+ }
+}
+function filterRows(){
+ const q=document.getElementById("searchBox").value.toLowerCase();
+ document.querySelectorAll("#tableRows tr").forEach(row=>{
+  row.style.display=row.textContent.toLowerCase().includes(q)?"":"none";
+ });
+}
+</script>
+</body>
+</html>

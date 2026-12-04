@@ -1,0 +1,54 @@
+<!doctype html>
+<!--
+  "The receipt button" from Animorio · https://animorio.com
+  License: free on your own sites and your clients’ sites, paid work included.
+  Not for resale, redistribution, templates or code collections · https://animorio.com/en/license/
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The receipt button</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/wix-madefor-display@5.3.0/index.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/victor-mono@5.3.0/index.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="stage">
+    <!-- the receipt button: the button is a little printer; pressed, the receipt feeds out of its slot line by line,
+         then it is torn off with a jagged edge and stays there, leaning -->
+    <div class="printer" data-printer data-autoclic>
+      <div class="printer__out">
+        <div class="paper" data-paper>
+          <div class="paper__sheet" data-sheet>
+          <div class="paper__body" data-body>
+            <p class="r__shop">Corner Café</p>
+            <p class="r__meta">Table 4, order <span data-order>#0042</span></p>
+            <div class="r__rule"></div>
+            <p class="r__row"><span>1 Flat white</span><span>3.40</span></p>
+            <p class="r__row"><span>1 Croissant</span><span>2.20</span></p>
+            <p class="r__row"><span>1 Sparkling water</span><span>1.80</span></p>
+            <div class="r__rule"></div>
+            <p class="r__row r__total"><span>Total</span><span>€7.40</span></p>
+            <p class="r__meta">Paid by card</p>
+            <svg class="r__code" viewBox="0 0 120 26" preserveAspectRatio="none" aria-hidden="true" data-code></svg>
+            <p class="r__thanks">Thank you, see you soon</p>
+          </div>
+          </div>
+        </div>
+      </div>
+      <button class="printer__btn" type="button" data-btn>
+        <span class="printer__slot" aria-hidden="true"></span>
+        <span class="printer__face">
+          <svg class="printer__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v7H7z"/></svg>
+          <span class="printer__label"><span data-label>Print receipt</span></span>
+        </span>
+      </button>
+      <p class="sr" aria-live="polite" data-live></p>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

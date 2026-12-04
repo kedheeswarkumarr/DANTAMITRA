@@ -1,0 +1,109 @@
+<!doctype html>
+<!--
+  "Typo 404 page" from Animorio · https://animorio.com
+  License: free on your own sites and your clients’ sites, paid work included.
+  Not for resale, redistribution, templates or code collections · https://animorio.com/en/license/
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found, Halden Outerwear</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/fraunces@5.3.0/full.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/mona-sans@5.3.0/wdth.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist-mono@5.3.0/index.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- the 404 page of a made-up coat shop, Halden Outerwear. The address bar shows the mistyped path with a wavy line
+       under the wrong segment; the big 404 settles on a spring; under it, the pages you probably meant. Over one of
+       them the address rewrites itself letter by letter into the right path and the wavy line straightens out and
+       goes; a click opens a small preview of that page, then comes back -->
+  <main class="pagina" data-pagina>
+    <div class="barra" data-barra>
+      <svg class="barra__lucchetto" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5" rx="1.6"/><path d="M5.6 7V5.4a2.4 2.4 0 0 1 4.8 0V7"/></svg>
+      <p class="barra__indirizzo" aria-live="polite"><span class="barra__dominio">halden.co</span><span class="barra__via" data-via>/colections/winter-coats</span></p>
+      <svg class="onda" data-onda aria-hidden="true"><path data-onda-linea pathLength="1"/></svg>
+      <span class="barra__caret" data-caret-barra aria-hidden="true"></span>
+      <svg class="barra__ricarica" viewBox="0 0 16 16" aria-hidden="true"><path d="M12.6 8a4.6 4.6 0 1 1-1.4-3.3"/><path d="M11.6 2.4v2.6H9"/></svg>
+    </div>
+
+    <div class="scena" data-scena>
+      <section class="errore" data-errore aria-labelledby="titolo">
+        <h1 class="numero" id="titolo" aria-label="404, page not found" data-numero>
+          <span class="cifra" data-cifra aria-hidden="true">4</span><span class="cifra" data-cifra aria-hidden="true">0</span><span class="cifra" data-cifra aria-hidden="true">4</span>
+        </h1>
+        <p class="frase" data-frase>This page took a wrong turn.</p>
+
+        <div class="consigli" data-blocco>
+          <p class="etichetta">Did you mean</p>
+          <div class="consigli__fila">
+            <button class="consiglio" type="button" data-consiglio data-meta="/collections/winter-coats" data-pagina-giusta="cappotti">
+              <span class="consiglio__fondo" aria-hidden="true"></span>
+              <span class="consiglio__testo">/collections/winter-coats</span>
+              <svg class="consiglio__freccia" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h8.6"/><path d="M8.6 4.4 12.2 8l-3.6 3.6"/></svg>
+            </button>
+            <button class="consiglio" type="button" data-consiglio data-meta="/collections" data-pagina-giusta="collezioni">
+              <span class="consiglio__fondo" aria-hidden="true"></span>
+              <span class="consiglio__testo">/collections</span>
+              <svg class="consiglio__freccia" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h8.6"/><path d="M8.6 4.4 12.2 8l-3.6 3.6"/></svg>
+            </button>
+            <button class="consiglio" type="button" data-consiglio data-meta="/journal" data-pagina-giusta="giornale">
+              <span class="consiglio__fondo" aria-hidden="true"></span>
+              <span class="consiglio__testo">/journal</span>
+              <svg class="consiglio__freccia" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h8.6"/><path d="M8.6 4.4 12.2 8l-3.6 3.6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <label class="cerca" data-blocco data-cerca-campo>
+          <svg class="cerca__lente" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.4"/><path d="m10.3 10.3 3.2 3.2"/></svg>
+          <span class="solo-lettore">Search the shop</span>
+          <input class="cerca__input" type="text" autocomplete="off" spellcheck="false" data-cerca>
+          <span class="cerca__vista" aria-hidden="true"><span class="cerca__scritto" data-scritto></span><span class="cerca__caret" data-caret></span><span class="cerca__segnaposto" data-segnaposto>Search the shop</span></span>
+          <kbd class="cerca__tasto" aria-hidden="true">/</kbd>
+        </label>
+      </section>
+
+      <!-- the small previews of the right pages, one at a time -->
+      <section class="anteprima" data-anteprima aria-live="polite" hidden>
+        <button class="indietro" type="button" data-indietro>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M12.5 8H3.9"/><path d="M7.4 4.4 3.8 8l3.6 3.6"/></svg>
+          <span>Back</span>
+        </button>
+
+        <div class="vista" data-vista="cappotti">
+          <div class="vista__testa" data-pezzo><h2>Winter coats</h2><p>18 styles</p></div>
+          <div class="cappotti">
+            <article class="capo" data-pezzo><span class="capo__foto capo__foto--a"></span><p>Alder parka</p><p class="capo__prezzo">$420</p></article>
+            <article class="capo" data-pezzo><span class="capo__foto capo__foto--b"></span><p>Fell wool coat</p><p class="capo__prezzo">$560</p></article>
+            <article class="capo" data-pezzo><span class="capo__foto capo__foto--c"></span><p>Tarn quilted jacket</p><p class="capo__prezzo">$310</p></article>
+          </div>
+        </div>
+
+        <div class="vista" data-vista="collezioni">
+          <div class="vista__testa" data-pezzo><h2>Collections</h2><p>Autumn and winter</p></div>
+          <ul class="elenco">
+            <li data-pezzo><span>Winter coats</span><span>18</span></li>
+            <li data-pezzo><span>Knitwear</span><span>24</span></li>
+            <li data-pezzo><span>Rain shells</span><span>9</span></li>
+            <li data-pezzo><span>Scarves and gloves</span><span>31</span></li>
+          </ul>
+        </div>
+
+        <div class="vista" data-vista="giornale">
+          <div class="vista__testa" data-pezzo><h2>Journal</h2><p>Notes from the workshop</p></div>
+          <ul class="elenco elenco--giornale">
+            <li data-pezzo><span>How we wash a waxed jacket</span><span>Nov 14</span></li>
+            <li data-pezzo><span>A week on the Fell coast</span><span>Oct 30</span></li>
+            <li data-pezzo><span>Why our wool comes from Shetland</span><span>Oct 9</span></li>
+          </ul>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

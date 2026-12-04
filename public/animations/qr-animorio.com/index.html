@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" class="solo-palco" data-lingua="en" data-scelte='{"ora":"dawn","tinta":"terracotta"}'>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The QR that becomes a city</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/mona-sans@5.3.0/wdth.css">
+  <link rel="stylesheet" href="style.css">
+<meta name="traice-geo" content="worker 1.0.0" data-traice="marker"></head>
+<body>
+  <main class="studio" data-studio>
+    <div class="palco">
+      <!-- the code and the city are the same canvas: tapping it raises the city or lays it flat again -->
+      <button class="tavola" type="button" data-tavola aria-label="Raise the city" aria-describedby="cenno">
+        <canvas class="tela" data-tela aria-hidden="true"></canvas>
+      </button>
+      <p class="cenno" id="cenno" aria-live="polite"><span class="cenno__testo" data-cenno>Tap the code to raise the city</span></p>
+    </div>
+
+    <div class="comandi">
+      <div class="riga riga--scelte">
+        <div class="ore" role="radiogroup" aria-label="Time of day" data-ore>
+          <span class="ore__cursore" data-cursore aria-hidden="true"></span>
+          <button class="ora" type="button" role="radio" aria-checked="true" data-ora="dawn">
+            <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 14.5h14M6 14.5a4 4 0 0 1 8 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M10 4.5v2.4M4.6 7.8l1.5 1.4M15.4 7.8l-1.5 1.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <span>Dawn</span>
+          </button>
+          <button class="ora" type="button" role="radio" aria-checked="false" data-ora="noon">
+            <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="3.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2.6v2M10 15.4v2M2.6 10h2M15.4 10h2M4.8 4.8l1.4 1.4M13.8 13.8l1.4 1.4M4.8 15.2l1.4-1.4M13.8 6.2l1.4-1.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <span>Noon</span>
+          </button>
+          <button class="ora" type="button" role="radio" aria-checked="false" data-ora="dusk">
+            <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 13.5h14M6.5 13.5a3.5 3.5 0 0 1 7 0M5 16.6h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M10 9.6V4.4M7.8 6.6 10 4.4l2.2 2.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" transform="rotate(180 10 7)"/></svg>
+            <span>Dusk</span>
+          </button>
+          <button class="ora" type="button" role="radio" aria-checked="false" data-ora="night">
+            <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M15.6 12.4A6.2 6.2 0 0 1 7.6 4.4a6.2 6.2 0 1 0 8 8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+            <span>Night</span>
+          </button>
+        </div>
+
+        <div class="tinte" role="radiogroup" aria-label="City colours" data-tinte>
+          <button class="tinta" type="button" role="radio" aria-checked="true" aria-label="Terracotta" data-tinta="terracotta" style="--a:#e9c9a8;--b:#c8553d"></button>
+          <button class="tinta" type="button" role="radio" aria-checked="false" aria-label="Mint" data-tinta="mint" style="--a:#bfe1d0;--b:#2f8f7b"></button>
+          <button class="tinta" type="button" role="radio" aria-checked="false" aria-label="Cobalt" data-tinta="cobalt" style="--a:#c9d4ea;--b:#3557b7"></button>
+          <button class="tinta" type="button" role="radio" aria-checked="false" aria-label="Sorbet" data-tinta="sorbet" style="--a:#f8d3c9;--b:#e2577a"></button>
+          <button class="tinta" type="button" role="radio" aria-checked="false" aria-label="Graphite" data-tinta="graphite" style="--a:#d6d6d3;--b:#2c2c2c"></button>
+        </div>
+      </div>
+
+      <form class="indirizzo" data-form novalidate>
+        <label class="nascosto" for="indirizzo">Address for the code</label>
+        <svg class="indirizzo__segno" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M8.6 11.4a3.2 3.2 0 0 0 4.5 0l2.6-2.6a3.2 3.2 0 0 0-4.5-4.5l-1 1M11.4 8.6a3.2 3.2 0 0 0-4.5 0l-2.6 2.6a3.2 3.2 0 0 0 4.5 4.5l1-1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input class="indirizzo__campo" id="indirizzo" name="indirizzo" type="text" inputmode="url" autocomplete="url" spellcheck="false" autocapitalize="off" maxlength="120" value="https://animorio.com" data-campo>
+        <button class="pillola pillola--piena" type="submit" data-costruisci><span class="pillola__testo" data-testo="Build">Build</span></button>
+      </form>
+
+      <div class="riga riga--azioni">
+        <!-- the whole animation with the code inside, as a zip: only inside animorio.com, elsewhere the button hides -->
+        <button class="pillola pillola--piena" type="button" data-scarica-animazione>
+          <svg class="pillola__segno pillola__segno--anima" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><rect x="2.8" y="4.2" width="14.4" height="11.6" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.6 7.7v4.6l3.9-2.3Z" fill="currentColor" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg>
+          <span class="pillola__testo" data-testo="Download animation">Download animation</span>
+        </button>
+        <button class="pillola pillola--vuota" type="button" data-gira><span class="pillola__testo" data-testo="Show the code" data-gira-testo>See the city</span></button>
+        <button class="pillola pillola--vuota" type="button" data-scarica>
+          <svg class="pillola__segno" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 3.5v9M6.2 8.8 10 12.6l3.8-3.8M4 16h12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="pillola__testo" data-testo="Download PNG">Download PNG</span>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

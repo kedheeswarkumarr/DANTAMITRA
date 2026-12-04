@@ -1,0 +1,88 @@
+<!doctype html>
+<!--
+  "Product card hover" from Animorio · https://animorio.com
+  License: free on your own sites and your clients’ sites, paid work included.
+  Not for resale, redistribution, templates or code collections · https://animorio.com/en/license/
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product card hover</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/mona-sans@5.3.0/wdth.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- The product card of Aldern Goods, a made-up leather shop: on hover the second photo wipes in over the first,
+       the laptop sizes and Add to cart rise from the bottom of the photo, and the bag flies into the cart -->
+  <main class="stage" data-stage>
+    <header class="shop" data-shop>
+      <p class="shop__name">DantaMitra <span>Care</span></p>
+      <button class="bag" type="button" data-bag aria-label="Bag, 0 items">
+        <span class="bag__icon" data-bag-icon>
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path d="M5.2 8.5h13.6l-1 11.2a1.6 1.6 0 0 1-1.6 1.5H7.8a1.6 1.6 0 0 1-1.6-1.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M9 10.5V7a3 3 0 0 1 6 0v3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="bag__label">Bag</span>
+        <span class="bag__count" data-count aria-hidden="true">
+          <span class="bag__digits" data-digits><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span>
+        </span>
+      </button>
+    </header>
+
+    <article class="card" data-card tabindex="0" aria-label="Bamboo Toothbrush, full-grain leather, 248 dollars">
+      <div class="card__lift" data-lift>
+        <div class="card__media" data-media>
+          <div class="photo photo--a" data-photo-a>
+            <img src="../../images/brush-hover-a.svg" width="960" height="613" alt="DantaMitra bamboo toothbrush" data-img-a>
+          </div>
+          <div class="photo photo--b" data-photo-b>
+            <img src="../../images/brush-hover-b.svg" width="1024" height="654" alt="DantaMitra toothbrush detail" data-img-b>
+          </div>
+          <span class="tag" data-tag>New</span>
+
+          <div class="tray" data-tray>
+            <div class="sizes" data-sizes role="radiogroup" aria-label="Pack size">
+              <span class="sizes__pill" data-pill aria-hidden="true"></span>
+              <button class="size" type="button" role="radio" aria-checked="false" data-size>Single</button>
+              <button class="size" type="button" role="radio" aria-checked="false" data-size>Pack of 2</button>
+              <button class="size" type="button" role="radio" aria-checked="false" data-size>Pack of 4</button>
+            </div>
+            <button class="add" type="button" data-add>
+              <span class="add__face add__face--idle" data-face-idle>Add to cart</span>
+              <span class="add__face add__face--hint" data-face-hint>Pick a size</span>
+              <span class="add__face add__face--done" data-face-done>
+                <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path data-check d="M3.2 8.4l3 3 6.6-6.8" pathLength="1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Added
+              </span>
+              <span class="add__face add__face--ring" data-face-ring aria-hidden="true">
+                <svg class="ring" data-ring viewBox="0 0 20 20" width="18" height="18"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path d="M10 2.5a7.5 7.5 0 0 1 7.5 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <div class="card__info">
+          <div class="card__row">
+            <h1 class="card__title" data-title>Bamboo Toothbrush</h1>
+            <p class="card__price" data-price>₹99</p>
+          </div>
+          <div class="card__row card__row--sub">
+            <p class="card__sub">Natural bamboo handle</p>
+            <p class="swatches" aria-label="Natural bamboo finish">
+              <span class="swatch swatch--on" style="--c:#c27a44"></span>
+              <span class="swatch" style="--c:#2b2622"></span>
+              <span class="swatch" style="--c:#6f6a45"></span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
