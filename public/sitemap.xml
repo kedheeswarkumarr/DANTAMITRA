@@ -1,22 +1,9 @@
 
-<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://dantamitra-8s6q.onrender.com/</loc>
-  </url>
-  <url>
-    <loc>https://dantamitra-8s6q.onrender.com/shop.html</loc>
-  </url>
-  <url>
-    <loc>https://dantamitra-8s6q.onrender.com/why-bamboo.html</loc>
-  </url>
-  <url>
-    <loc>https://dantamitra-8s6q.onrender.com/about.html</loc>
-  </url>
-  <url>
-    <loc>https://dantamitra-8s6q.onrender.com/aim.html</loc>
-  </url>
-  <url>
-    <loc>https://dantamitra-8s6q.onrender.com/contact.html</loc>
-  </url>
+  <url><loc>https://dantamitra-8s6q.onrender.com/</loc></url>
+  <url><loc>https://dantamitra-8s6q.onrender.com/shop.html</loc></url>
+  <url><loc>https://dantamitra-8s6q.onrender.com/why-bamboo.html</loc></url>
+  <url><loc>https://dantamitra-8s6q.onrender.com/about.html</loc></url>
+  <url><loc>https://dantamitra-8s6q.onrender.com/aim.html</loc></url>
+  <url><loc>https://dantamitra-8s6q.onrender.com/contact.html</loc></url>
 </urlset>
